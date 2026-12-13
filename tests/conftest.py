@@ -96,6 +96,8 @@ _PRODUCTION_PATH_GROUPS = [
             ("patchbay.reply_store", "REPLY_STORE_FILE"),
         ],
     ),
+    ("cobalt_vault", "dir", [("patchbay.commands.approvals", "COBALT_VAULT")]),
+    ("approvals_ledger", "file", [("patchbay.commands.approvals", "APPROVALS_LEDGER")]),
 ]
 
 

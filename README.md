@@ -84,6 +84,7 @@ patchbay/                 Core package
     observability.py      /usage, /health, /activity, /soak
     context.py            /context, /compact
     heartbeat.py          /heartbeat
+    approvals.py          /approve, /decisions (Cobalt approvals, Adrien only)
     inquiry.py            Shared one-shot harness resolver (/context, /usage)
   harness/                Pluggable agent backends (pi and Codex)
     base.py               Protocol + TurnEvent types + capability protocols
@@ -222,6 +223,8 @@ Homebrew upgrades change Cellar binary paths, which silently revokes any TCC per
 | `/restart` | Restart the bridge process |
 | `/remote_control` | Start or stop a `claude remote-control` session |
 | `/ping` | Liveness check with active session status |
+| `/approve <ticket title>` | Approve a Cobalt ticket's Decision Needed (Adrien's private chat only) |
+| `/decisions` | List open Cobalt decisions |
 
 ## Self-edit safety
 
@@ -236,7 +239,7 @@ The bridge is frequently edited by an agent running *through itself*. Five layer
 ## Development
 
 ```bash
-uv run pytest tests/ -q                                 # run tests (640 tests)
+uv run pytest tests/ -q                                 # run tests (751 tests)
 uv run ruff check .                                     # lint
 uv run python validate.py                               # pre-flight smoke tests
 uv run pytest tests/ --cov --cov-report=term-missing    # with coverage

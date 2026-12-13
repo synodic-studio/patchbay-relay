@@ -1479,6 +1479,8 @@ async def post_init(app: Application) -> None:
         BotCommand("ping", "Check if bridge is alive"),
         BotCommand("usage", "Show Claude Code quota (tokens + block time)"),
         BotCommand("activity", "Recent activity.jsonl entries (optional event filter)"),
+        BotCommand("approve", "Approve a Cobalt ticket's Decision Needed (Adrien only)"),
+        BotCommand("decisions", "List open Cobalt decisions (Adrien only)"),
     ]
     await app.bot.set_my_commands(commands)
     logger.info("Bot commands registered with Telegram")
@@ -1661,6 +1663,10 @@ from patchbay.commands.heartbeat import (  # noqa: E402, F401
     callback_heartbeat,
     cmd_heartbeat,
 )
+from patchbay.commands.approvals import (  # noqa: E402, F401
+    cmd_approve,
+    cmd_decisions,
+)
 
 
 def main() -> None:
@@ -1707,6 +1713,8 @@ def main() -> None:
     app.add_handler(CommandHandler("context", cmd_context))
     app.add_handler(CommandHandler("compact", cmd_compact))
     app.add_handler(CommandHandler("usage", cmd_usage))
+    app.add_handler(CommandHandler("approve", cmd_approve))
+    app.add_handler(CommandHandler("decisions", cmd_decisions))
     app.add_handler(
         MessageHandler(
             filters.StatusUpdate.FORUM_TOPIC_CREATED | filters.StatusUpdate.FORUM_TOPIC_EDITED,
