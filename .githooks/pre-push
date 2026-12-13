@@ -1,7 +1,7 @@
 #!/bin/bash
 # Pre-push hook: run tests before pushing
 # Skippable with: git push --no-verify
-set -e
+set -eo pipefail
 
 echo "Pre-push: checking..."
 if [ -f "pyproject.toml" ]; then
